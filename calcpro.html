@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CalcPro – Smart Calculator</title>
+<meta name="description" content="CalcPro: scientific calculator plus EMI, GST, BMI, age, date, currency and unit converters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 25h24M20 40h24' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg1:#0a0e1f;--bg2:#1b1147;--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--tx:#eef0ff;--mu:#9aa3c7;--ac:#7c5cff;--ac2:#22d3ee;--k:rgba(255,255,255,.08);--kh:rgba(255,255,255,.16);--dp:rgba(0,0,0,.28);--er:#ff6b81}
+[data-theme=light]{--bg1:#eef1fb;--bg2:#dce4ff;--g:rgba(255,255,255,.72);--gb:rgba(30,40,100,.12);--tx:#171a33;--mu:#59628f;--k:rgba(255,255,255,.95);--kh:#fff;--dp:rgba(255,255,255,.85);--ac2:#0891b2}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;transition:background .3s}
+button,input,select{font:inherit;color:inherit}
+header{max-width:1280px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:1.35rem;letter-spacing:-.02em}.brand small{color:var(--mu);display:block;line-height:1;font-size:.72rem}
+.hb{display:flex;gap:8px}
+.pb{border:1px solid var(--gb);background:var(--g);border-radius:12px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(10px);transition:.15s}.pb:hover{background:var(--kh)}
+.hero{max-width:1280px;margin:0 auto;padding:4px 18px 16px}.hero h1{margin:0;font-size:clamp(1.5rem,3.5vw,2.3rem);letter-spacing:-.03em}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{margin:4px 0 0;color:var(--mu)}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:18px;max-width:1280px;margin:0 auto;padding:0 18px 24px;align-items:start}
+.glass,nav,#hist,.card{background:var(--g);border:1px solid var(--gb);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav{padding:8px;position:sticky;top:12px;display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:14px;cursor:pointer;text-align:left;color:var(--mu);transition:.15s;white-space:nowrap}
+nav button i{font-style:normal;width:28px;height:28px;border-radius:9px;background:var(--k);display:grid;place-items:center;font-size:.8rem;font-weight:600;flex:none}
+nav button:hover{background:var(--k);color:var(--tx)}nav button.on{background:linear-gradient(135deg,var(--ac),#4f8cff);color:#fff}nav button.on i{background:rgba(255,255,255,.22)}
+.card{padding:20px;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.calc{max-width:640px;margin:0 auto}
+.disp{padding:16px 20px;text-align:right;border-radius:18px;background:var(--dp);margin-bottom:14px;border:1px solid var(--gb)}
+#ex{min-height:26px;color:var(--mu);word-break:break-all;font-size:1.05rem}
+#rs{font-size:2.4rem;font-weight:600;overflow-wrap:anywhere;cursor:pointer;line-height:1.2;min-height:46px}#rs.m{font-size:1.7rem}#rs.s{font-size:1.2rem}#rs.err{color:var(--er);font-size:1.1rem}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pad.sci{grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:10px}
+.b{border:1px solid var(--gb);background:var(--k);border-radius:16px;padding:15px 0;font-size:1.1rem;cursor:pointer;transition:background .12s,transform .08s}
+.b:hover{background:var(--kh)}.b:active{transform:scale(.95)}.o{color:var(--ac2)}.ac{color:var(--er)}.f{font-size:.88rem;padding:11px 0;color:var(--mu)}.f:hover{color:var(--tx)}
+.eq{background:linear-gradient(135deg,var(--ac),#4f8cff);border:0;color:#fff}.eq:hover{filter:brightness(1.12);background:linear-gradient(135deg,var(--ac),#4f8cff)}
+h2{margin:0 0 2px}.mu{color:var(--mu);margin:0 0 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;color:var(--mu)}
+input,select{background:var(--dp);border:1px solid var(--gb);border-radius:12px;padding:10px 12px;color:var(--tx);width:100%;outline:0;transition:border .15s}
+input:focus,select:focus{border-color:var(--ac)}select option{background:#1b1147;color:#fff}
+.out{margin-top:18px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:var(--k);border:1px solid var(--gb)}.row span{color:var(--mu)}.row b{text-align:right;overflow-wrap:anywhere}
+.row.main{background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(34,211,238,.18))}.row.main b{font-size:1.25rem}
+.err{color:var(--er)}.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#hist{padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+#hist h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+#hl{overflow:auto;margin-top:10px;display:grid;gap:8px;align-content:start}
+.hi{padding:9px 11px;border-radius:12px;background:var(--k);border:1px solid var(--gb);cursor:pointer;font-size:.85rem}.hi:hover{background:var(--kh)}.hi small{display:block;color:var(--mu);font-size:.72rem}.hi b{display:block;overflow-wrap:anywhere}.hi span{overflow-wrap:anywhere;color:var(--mu)}
+footer{max-width:1280px;margin:0 auto;padding:18px;border-top:1px solid var(--gb);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mu);font-size:.85rem}
+footer a{color:var(--mu);margin-left:16px;cursor:pointer;text-decoration:none}footer a:hover{color:var(--tx)}
+dialog{border:1px solid var(--gb);border-radius:20px;background:var(--bg2);color:var(--tx);max-width:460px;padding:24px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog a{color:var(--ac2)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ac);color:#fff;padding:9px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:10;border-radius:16px}
+#hist{position:fixed;left:0;right:0;bottom:0;max-height:70vh;z-index:30;border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .25s;background:var(--bg2)}#hist.open{transform:none}}
+@media(max-width:520px){.card{padding:14px}.b{padding:13px 0}.pad.sci{gap:5px}.f{font-size:.75rem;padding:10px 0}#rs{font-size:2rem}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="38" height="38" viewBox="0 0 64 64" aria-label="CalcPro logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M20 25h24M20 40h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><div><b>CalcPro</b><small>Smart Calculator</small></div></div>
+ <div class="hb"><button class="pb" id="hbtn">History</button><button class="pb" id="tg" aria-label="Toggle theme">☾</button></div>
+</header>
+<div class="hero"><h1>Every calculation, <em>instantly.</em></h1><p>Scientific calculator, finance tools, converters and date utilities in one fast, private app.</p></div>
+<div class="app">
+ <nav id="nav" aria-label="Calculators"></nav>
+ <main id="main"></main>
+ <aside id="hist"><h3>History <button class="pb" id="clr" style="padding:4px 10px;font-size:.8rem">Clear</button></h3><div id="hl"></div></aside>
+</div>
+<footer><span>© <span id="yr"></span> CalcPro. Calculations run entirely in your browser.</span><span><a data-d="about">About</a><a data-d="privacy">Privacy Policy</a><a data-d="contact">Contact</a></span></footer>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),main=$('#main');
+const LS={get(k,d){try{const v=localStorage.getItem('cp_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('cp_'+k,JSON.stringify(v))}catch{}}};
+/* ---------- Safe expression parser (no eval) ---------- */
+const fact=a=>{if(a<0||a%1||a>170)throw Error('Factorial needs an integer 0–170');let r=1;for(let i=2;i<=a;i++)r*=i;return r};
+function evalExpr(src,deg){
+ const tr=x=>deg?x*Math.PI/180:x,bk=x=>deg?x*180/Math.PI:x,cl=x=>Math.abs(x)<1e-14?0:x,dom=x=>{if(Math.abs(x)>1)throw Error('Domain error');return x},pl=x=>{if(x<=0)throw Error('Domain error');return x};
+ const FN={sin:x=>cl(Math.sin(tr(x))),cos:x=>cl(Math.cos(tr(x))),tan:x=>{if(Math.abs(Math.cos(tr(x)))<1e-14)throw Error('tan is undefined here');return cl(Math.tan(tr(x)))},
+  asin:x=>bk(Math.asin(dom(x))),acos:x=>bk(Math.acos(dom(x))),atan:x=>bk(Math.atan(x)),log:x=>Math.log10(pl(x)),ln:x=>Math.log(pl(x)),
+  sqrt:x=>{if(x<0)throw Error('Invalid input for √');return Math.sqrt(x)},cbrt:Math.cbrt,exp:Math.exp,abs:Math.abs};
+ const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/∛/g,'cbrt').toLowerCase().trim();
+ const tok=[],re=/\s*(?:((?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)|([a-z]+)|([+\-*/^()!%]))/y;let p=0,m;
+ while(p<s.length){re.lastIndex=p;m=re.exec(s);if(!m)throw Error('Invalid character');tok.push(m[1]!==undefined?{n:+m[1]}:m[2]?{id:m[2]}:{o:m[3]});p=re.lastIndex}
+ if(!tok.length)throw Error('Empty expression');
+ let i=0;const pk=()=>tok[i],O=c=>tok[i]&&tok[i].o===c;
+ const E=()=>{let a=T();while(O('+')||O('-')){const o=tok[i++].o,b=T();a=o==='+'?a+b:a-b}return a};
+ const T=()=>{let a=U();for(;;){if(O('*')||O('/')){const o=tok[i++].o,b=U();if(o==='/'&&b===0)throw Error('Cannot divide by zero');a=o==='*'?a*b:a/b}else if(pk()&&(pk().n!==undefined||pk().id||O('(')))a*=U();else return a}};
+ const U=()=>{if(O('-')){i++;return -U()}if(O('+')){i++;return U()}return P()};
+ const P=()=>{const a=F();if(O('^')){i++;return a**U()}return a};
+ const F=()=>{let a=A();for(;;){if(O('!')){i++;a=fact(a)}else if(O('%')){i++;a/=100}else return a}};
+ const A=()=>{const t=tok[i++];if(!t)throw Error('Incomplete expression');if(t.n!==undefined)return t.n;
+  if(t.o==='('){const v=E();if(!O(')'))throw Error('Missing )');i++;return v}
+  if(t.id){if(t.id==='pi')return Math.PI;if(t.id==='e')return Math.E;const f=FN[t.id];if(!f)throw Error('Unknown: '+t.id);if(!O('('))throw Error('Missing ( after '+t.id);i++;const v=E();if(!O(')'))throw Error('Missing )');i++;return f(v)}
+  throw Error('Unexpected '+(t.o||''))};
+ const r=E();if(i<tok.length)throw Error('Unexpected '+(tok[i].o||'input'));return r}
+function fmt(n){if(!isFinite(n))throw Error('Math error');if(n===0)return'0';const a=Math.abs(n);if(a>=1e15||a<1e-9)return n.toExponential(8).replace(/\.?0+e/,'e');return String(+n.toPrecision(12))}
+/* ---------- Helpers ---------- */
+const nf=(n,d=2)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}),inr=n=>'₹'+nf(n),num=n=>(+n.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:8});
+const need=(...x)=>{if(x.some(n=>!isFinite(n)))throw Error('Please fill in all fields with valid numbers')},posv=(...x)=>{need(...x);if(x.some(n=>n<0))throw Error('Values cannot be negative')};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1500)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('Copied to clipboard')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- History ---------- */
+let hs=LS.get('hist',[]);
+function add(e,r){hs.unshift({e,r,t:Date.now()});hs=hs.slice(0,100);LS.set('hist',hs);drawHist()}
+function drawHist(){$('#hl').innerHTML=hs.length?hs.map((h,i)=>`<div class="hi" data-i="${i}" title="Click to copy result"><span>${esc(h.e)}</span><b>= ${esc(h.r)}</b><small>${new Date(h.t).toLocaleString()}</small></div>`).join(''):'<p class="mu" style="margin:6px">No calculations yet.</p>'}
+$('#hl').onclick=e=>{const i=e.target.closest('.hi');if(i)copy(hs[+i.dataset.i].r.replace(/[^\d.eE+\-]/g,'')||hs[+i.dataset.i].r)};
+$('#clr').onclick=()=>{hs=[];LS.set('hist',hs);drawHist()};
+$('#hbtn').onclick=()=>$('#hist').classList.toggle('open');
+/* ---------- Calculator (basic + scientific) ---------- */
+let ex='',fresh=false,deg=LS.get('deg',true),cur='';
+const SCI=[['sin','sin('],['cos','cos('],['tan','tan('],['sin⁻¹','asin('],['cos⁻¹','acos('],['tan⁻¹','atan('],['log','log('],['ln','ln('],['eˣ','exp('],['10ˣ','10^'],['√','√('],['∛','∛('],['x²','^2'],['x³','^3'],['xʸ','^'],['n!','!'],['π','π'],['e','e'],['(','('],[')',')'],['DEG','mode']];
+const BAS=[['AC','AC','ac'],['DEL','DEL','o'],['%','%','o'],['÷','÷','o'],'7','8','9',['×','×','o'],'4','5','6',['−','−','o'],'1','2','3',['+','+','o'],['±','±','o'],'0','.',['=','=','eq']];
+const KEYS={s:'sin(',c:'cos(',t:'tan(',l:'log(',n:'ln(',r:'√(',p:'π',e:'e'};
+const calc=s=>{const o=(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length;return evalExpr(s+')'.repeat(Math.max(0,o)),deg)};
+function viewCalc(sci){
+ main.innerHTML=`<section class="card calc"><div class="disp"><div id="ex">&nbsp;</div><div id="rs" title="Click to copy">0</div></div>${sci?'<div class="pad sci" id="sp"></div>':''}<div class="pad" id="bp"></div></section>`;
+ const mk=(h,a,c)=>a.forEach(x=>{x=typeof x==='string'?[x,x,'']:x;const b=document.createElement('button');b.className='b '+(x[2]||c||'');b.dataset.v=x[1];b.textContent=x[1]==='mode'?(deg?'DEG':'RAD'):x[0];h.append(b)});
+ if(sci)mk($('#sp'),SCI,'f');mk($('#bp'),BAS);upd()}
+function upd(){const e=$('#ex'),r=$('#rs');if(!e)return;e.textContent=ex||'\u00a0';let v='';try{if(ex)v=fmt(calc(ex))}catch{}
+ r.className='';r.textContent=v||(ex?'\u00a0':'0');if(v.length>20)r.className='s';else if(v.length>11)r.className='m'}
+function press(v){
+ const isOp=/^[+−×÷^!%]/.test(v);
+ if(v==='mode'){deg=!deg;LS.set('deg',deg);document.querySelectorAll('[data-v=mode]').forEach(b=>b.textContent=deg?'DEG':'RAD');upd();return}
+ if(v==='AC'){ex='';fresh=false;return upd()}
+ if(v==='DEL'){ex=ex.replace(/(a?(sin|cos|tan)\(|log\(|ln\(|exp\(|[√∛]\(|.)$/,'');return upd()}
+ if(v==='='){if(!ex)return;try{const r=fmt(calc(ex));add(ex,r);ex=r;fresh=true;upd()}catch(er){const r=$('#rs');r.textContent=er.message;r.className='err'}return}
+ if(v==='±'){let m;if(!ex)ex='−';else if(m=ex.match(/\(−(\d*\.?\d+)\)$/))ex=ex.slice(0,m.index)+m[1];else if(m=ex.match(/\d*\.?\d+$/))ex=ex.slice(0,m.index)+'(−'+m[0]+')';return upd()}
+ if(fresh&&!isOp)ex='';fresh=false;
+ if(!ex&&/^[×÷^!%+]/.test(v))return;
+ if(v==='.'){if((ex.match(/[\d.]*$/)[0]).includes('.'))return;if(!/\d$/.test(ex))v='0.'}
+ if(/[+−×÷]$/.test(ex)&&/^[+×÷]$/.test(v))ex=ex.slice(0,-1);
+ ex+=v;upd()}
+main.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)return press(b.dataset.v);if(e.target.id==='rs'&&!e.target.className.includes('err')&&e.target.textContent.trim())copy(e.target.textContent.trim())});
+document.addEventListener('keydown',e=>{if(!['basic','sci'].includes(cur)||e.target.closest('input,select,textarea,dialog')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;let v=null;
+ if(/^[0-9.()!%^]$/.test(k))v=k;else if(k==='+')v='+';else if(k==='-')v='−';else if(k==='*')v='×';else if(k==='/')v='÷';else if(k==='Enter'||k==='=')v='=';else if(k==='Backspace')v='DEL';else if(k==='Escape')v='AC';else if(cur==='sci'&&KEYS[k])v=KEYS[k];
+ if(v){e.preventDefault();press(v)}});
+/* ---------- Form-driven calculators ---------- */
+const F=(id,l,t,val,o,extra)=>({id,l,t,val,o,...extra});
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);if(!y)throw Error('Enter a valid date');return new Date(y,m-1,d)};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date());
+const dl=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const ymd=(a,b)=>{let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return[y,m,d]};
+const days=(a,b)=>Math.round((b-a)/864e5),ys=(y,m,d)=>`${y} years, ${m} months, ${d} days`;
+const hms=s=>{const n=s<0?'-':'';s=Math.abs(Math.round(s));return n+String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const UN={Length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,yd:.9144,ft:.3048,in:.0254},Weight:{kg:1,g:.001,mg:1e-6,tonne:1000,lb:.45359237,oz:.028349523125},Temperature:{'°C':0,'°F':0,K:0},Area:{'m²':1,'km²':1e6,'cm²':1e-4,hectare:1e4,acre:4046.8564224,'ft²':.09290304,'in²':6.4516e-4},Volume:{L:1,mL:.001,'m³':1000,gal:3.785411784,qt:.946352946,cup:.2365882365,'fl oz':.0295735295625},Speed:{'m/s':1,'km/h':1/3.6,mph:.44704,knot:1852/3600,'ft/s':.3048}};
+const FB={USD:1,INR:83.5,EUR:.92,GBP:.79,JPY:150,AUD:1.52,CAD:1.36,CHF:.88,CNY:7.2,SGD:1.34,AED:3.6725};
+let rates=FB,rinfo='Offline estimate – connect to the internet for live rates';
+const T={
+ pct:{n:'Percentage Calculator',ic:'%',d:'Percentages, ratios and percentage change.',f:[F('m','Calculation','select','of',[['of','X% of Y'],['is','X is what % of Y'],['chg','% change from X to Y'],['add','Increase Y by X%'],['sub','Decrease Y by X%']]),F('a','X','number',20),F('b','Y','number',150)],
+  run:v=>{need(v.a,v.b);if(v.m==='of')return[['Result',num(v.a/100*v.b)]];if(v.m==='is'){if(!v.b)throw Error('Y cannot be zero');return[['Percentage',num(v.a/v.b*100)+'%']]}
+   if(v.m==='chg'){if(!v.a)throw Error('X cannot be zero');return[['Change',num((v.b-v.a)/Math.abs(v.a)*100)+'%'],['Difference',num(v.b-v.a)]]}
+   const r=v.b*(1+(v.m==='add'?1:-1)*v.a/100);return[['Result',num(r)],['Difference',num(r-v.b)]]}},
+ age:{n:'Age Calculator',ic:'♂',d:'Exact age in years, months and days.',f:[F('a','Date of birth','date','2000-01-01'),F('b','Age at date','date',today())],
+  run:v=>{const a=pd(v.a),b=pd(v.b);if(a>b)throw Error('Birth date must be before the target date');const[y,m,d]=ymd(a,b);let nb=new Date(b.getFullYear(),a.getMonth(),a.getDate());if(nb<b)nb.setFullYear(nb.getFullYear()+1);
+   return[['Age',ys(y,m,d)],['Total months',String(y*12+m)],['Total weeks',num(Math.floor(days(a,b)/7))],['Total days',num(days(a,b))],['Next birthday',days(b,nb)+' days ('+dl(nb)+')']]}},
+ date:{n:'Date Calculator',ic:'▦',d:'Difference between dates, or add/subtract time from a date.',f:[F('a','Start date','date',today()),F('b','End date','date',iso(new Date(Date.now()+30*864e5))),F('y','Add years','number',0,0,{}),F('m','Add months','number',0),F('d','Add days (negative to subtract)','number',0)],
+  run:v=>{need(v.y,v.m,v.d);let a=pd(v.a),b=pd(v.b);const s=a>b;if(s)[a,b]=[b,a];const[y,m,d]=ymd(a,b),s0=pd(v.a),r=new Date(s0.getFullYear()+v.y,s0.getMonth()+v.m,s0.getDate()+v.d);
+   return[['Difference',ys(y,m,d)],['Total days',num(days(a,b))+(s?' (absolute)':'')],['Weeks + days',Math.floor(days(a,b)/7)+' w '+days(a,b)%7+' d'],['Start date + offset',dl(r)]]}},
+ bmi:{n:'BMI Calculator',ic:'♥',d:'Body Mass Index with healthy weight range.',f:[F('u','Units','select','m',[['m','Metric (cm, kg)'],['i','Imperial (in, lb)']]),F('h','Height (cm / in)','number',170),F('w','Weight (kg / lb)','number',65)],
+  run:v=>{posv(v.h,v.w);const m=v.u==='m',h=m?v.h/100:v.h*.0254,w=m?v.w:v.w*.45359237;if(h<=0||w<=0)throw Error('Enter positive values');const b=w/h/h,c=b<18.5?'Underweight':b<25?'Normal weight':b<30?'Overweight':'Obese',k=m?1:2.20462262,u=m?' kg':' lb';
+   return[['BMI',b.toFixed(1)],['Category',c],['Healthy weight range',nf(18.5*h*h*k,1)+' – '+nf(24.9*h*h*k,1)+u]]}},
+ disc:{n:'Discount Calculator',ic:'−',d:'Final price after one or two successive discounts.',f:[F('p','Original price (₹)','number',1999),F('d','Discount %','number',20),F('e','Extra discount %','number',0)],
+  run:v=>{posv(v.p,v.d,v.e);if(v.d>100||v.e>100)throw Error('Discount cannot exceed 100%');const f=v.p*(1-v.d/100)*(1-v.e/100);return[['Final price',inr(f)],['You save',inr(v.p-f)],['Effective discount',(v.p?(v.p-f)/v.p*100:0).toFixed(2)+'%']]}},
+ gst:{n:'GST Calculator (India)',ic:'₹',d:'Add or remove GST at 5%, 12%, 18% or 28%.',f:[F('a','Amount (₹)','number',1000),F('r','GST rate','select','18',[['5','5%'],['12','12%'],['18','18%'],['28','28%']]),F('m','Mode','select','add',[['add','Add GST (price excludes GST)'],['rem','Remove GST (price includes GST)']])],
+  run:v=>{posv(v.a);const r=+v.r;let n,g,t;if(v.m==='add'){n=v.a;g=n*r/100;t=n+g}else{t=v.a;n=t/(1+r/100);g=t-n}return[['Total amount',inr(t)],['Net amount',inr(n)],['GST ('+r+'%)',inr(g)],['CGST ('+r/2+'%)',inr(g/2)],['SGST ('+r/2+'%)',inr(g/2)]]}},
+ emi:{n:'EMI Calculator',ic:'₹',d:'Monthly instalment for loans.',f:[F('p','Loan amount (₹)','number',1000000),F('r','Interest rate (% p.a.)','number',8.5),F('t','Tenure','number',10),F('u','Tenure unit','select','y',[['y','Years'],['m','Months']])],
+  run:v=>{posv(v.p,v.r,v.t);const n=v.u==='y'?v.t*12:v.t;if(n<=0||v.p<=0)throw Error('Amount and tenure must be above zero');const r=v.r/1200,e=r?v.p*r*(1+r)**n/((1+r)**n-1):v.p/n;return[['Monthly EMI',inr(e)],['Total interest',inr(e*n-v.p)],['Total payment',inr(e*n)],['Instalments',String(n)]]}},
+ si:{n:'Simple Interest',ic:'SI',d:'Interest = P × R × T ÷ 100.',f:[F('p','Principal (₹)','number',50000),F('r','Rate (% p.a.)','number',7),F('t','Time (years)','number',3)],
+  run:v=>{posv(v.p,v.r,v.t);const i=v.p*v.r*v.t/100;return[['Interest',inr(i)],['Total amount',inr(v.p+i)]]}},
+ ci:{n:'Compound Interest',ic:'CI',d:'Growth with periodic compounding.',f:[F('p','Principal (₹)','number',50000),F('r','Rate (% p.a.)','number',7),F('t','Time (years)','number',3),F('n','Compounding','select','1',[['1','Yearly'],['2','Half-yearly'],['4','Quarterly'],['12','Monthly'],['365','Daily']])],
+  run:v=>{posv(v.p,v.r,v.t);const n=+v.n,a=v.p*(1+v.r/100/n)**(n*v.t);return[['Maturity amount',inr(a)],['Compound interest',inr(a-v.p)]]}},
+ cur:{n:'Currency Converter',ic:'$',d:'Live exchange rates (open.er-api.com, with Frankfurter as backup).',f:[F('a','Amount','number',100),F('f','From','select','USD',()=>Object.keys(rates).sort(),{d:0}),F('t','To','select','INR',()=>Object.keys(rates).sort())],
+  run:v=>{posv(v.a);const rf=rates[v.f],rt=rates[v.t];if(!rf||!rt)throw Error('Rate unavailable');const r=rt/rf;return[[v.a+' '+v.f+' =',nf(v.a*r,2)+' '+v.t],['Rate','1 '+v.f+' = '+(+r.toPrecision(6))+' '+v.t],['Source',rinfo]]}},
+ unit:{n:'Unit Converter',ic:'⇄',d:'Length, weight, temperature, area, volume and speed.',f:[F('c','Category','select','Length',Object.keys(UN),{re:1}),F('a','Value','number',1),F('f','From','select','',v=>Object.keys(UN[v.c]),{d:0}),F('t','To','select','',v=>Object.keys(UN[v.c]),{d:1})],
+  run:v=>{need(v.a);const u=UN[v.c];let r;if(v.c==='Temperature'){const c=v.f==='°C'?v.a:v.f==='°F'?(v.a-32)*5/9:v.a-273.15;if(c<-273.15)throw Error('Below absolute zero');r=v.t==='°C'?c:v.t==='°F'?c*9/5+32:c+273.15}else r=v.a*u[v.f]/u[v.t];return[[v.a+' '+v.f+' =',num(r)+' '+v.t]]}},
+ time:{n:'Time Calculator',ic:'⏱',d:'Add or subtract two durations.',f:[F('h1','Hours (1)','number',1),F('m1','Minutes (1)','number',45),F('s1','Seconds (1)','number',30),F('o','Operation','select','+',[['+','Add (+)'],['-','Subtract (−)']]),F('h2','Hours (2)','number',2),F('m2','Minutes (2)','number',30),F('s2','Seconds (2)','number',45)],
+  run:v=>{need(v.h1,v.m1,v.s1,v.h2,v.m2,v.s2);const a=v.h1*3600+v.m1*60+v.s1,b=v.h2*3600+v.m2*60+v.s2,t=v.o==='+'?a+b:a-b;return[['Result (hh:mm:ss)',hms(t)],['Total hours',num(t/3600)],['Total minutes',num(t/60)],['Total seconds',num(t)]]}}
+};
+const vals={};
+function viewForm(k){
+ const c=T[k],v=vals[k]=vals[k]||Object.fromEntries(c.f.map(f=>[f.id,f.val]));
+ main.innerHTML=`<section class="card"><h2>${c.n}</h2><p class="mu">${c.d}</p><div class="fg" id="fg"></div><div class="out" id="out"></div><div class="acts"><button class="pb" id="cp">Copy result</button><button class="pb" id="sv">Save to history</button></div></section>`;
+ $('#fg').innerHTML=c.f.map(f=>{if(f.t!=='select')return`<label>${f.l}<input id="f_${f.id}" type="${f.t}" value="${esc(v[f.id])}" step="any" inputmode="${f.t==='number'?'decimal':'none'}"></label>`;
+  let o=typeof f.o==='function'?f.o(v):f.o;o=o.map(x=>Array.isArray(x)?x:[x,x]);if(!o.some(x=>x[0]==v[f.id]))v[f.id]=o[Math.min(f.d||0,o.length-1)][0];
+  return`<label>${f.l}<select id="f_${f.id}">${o.map(x=>`<option value="${esc(x[0])}"${x[0]==v[f.id]?' selected':''}>${esc(x[1])}</option>`).join('')}</select></label>`}).join('');
+ let rows=[];
+ const run=()=>{const n={};for(const f of c.f)n[f.id]=f.t==='number'?(v[f.id]===''?NaN:+v[f.id]):v[f.id];
+  try{rows=c.run(n);$('#out').innerHTML=rows.map((r,i)=>`<div class="row${i?'':' main'}"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}catch(e){rows=[];$('#out').innerHTML=`<div class="err">${esc(e.message)}</div>`}};
+ $('#fg').oninput=$('#fg').onchange=e=>{const id=e.target.id.slice(2),f=c.f.find(x=>x.id===id);v[id]=e.target.value;if(e.type==='change'&&f&&f.re)return viewForm(k);run()};
+ run();
+ $('#cp').onclick=()=>rows.length?copy(c.n+'\n'+rows.map(r=>r.join(': ')).join('\n')):toast('Nothing to copy');
+ $('#sv').onclick=()=>{if(!rows.length)return toast('Fix the inputs first');add(c.n+' · '+c.f.map(f=>v[f.id]).join(', '),rows[0].join(' '));toast('Saved to history')}}
+/* ---------- Currency rates ---------- */
+async function loadRates(){const c=LS.get('rates');if(c){rates=c.r;rinfo='Cached rates · '+c.t}
+ for(const u of['https://open.er-api.com/v6/latest/USD','https://api.frankfurter.dev/v1/latest?base=USD']){try{const j=await(await fetch(u)).json(),r=j.rates;if(r&&r.INR){r.USD=1;rates=r;const t=(j.time_last_update_utc||j.date||'').toString();rinfo='Live rates · '+t;LS.set('rates',{r,t});break}}catch{}}
+ if(cur==='cur')viewForm('cur')}
+/* ---------- Navigation, theme, footer ---------- */
+const NAV=[['basic','Basic','+'],['sci','Scientific','ƒ']].concat(Object.keys(T).map(k=>[k,T[k].n.replace(' Calculator','').replace(' (India)',''),T[k].ic]));
+$('#nav').innerHTML=NAV.map(n=>`<button data-k="${n[0]}"><i>${n[2]}</i>${n[1]}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.k};
+function go(){let k=location.hash.slice(1);if(!NAV.some(n=>n[0]===k))k=LS.get('tab','sci');if(!NAV.some(n=>n[0]===k))k='sci';cur=k;LS.set('tab',k);
+ document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);if(b.dataset.k===k)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ if(k==='basic'||k==='sci')viewCalc(k==='sci');else viewForm(k)}
+addEventListener('hashchange',go);
+const setTheme=t=>{document.documentElement.dataset.theme=t;$('#tg').textContent=t==='dark'?'☾':'☀';LS.set('theme',t)};
+setTheme(LS.get('theme',matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+$('#tg').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const DLG={about:['About CalcPro','<p>CalcPro is a fast, free toolkit combining a scientific calculator with finance, health, date and conversion tools. It is built with plain HTML, CSS and JavaScript, and uses a custom expression parser instead of eval().</p>'],
+ privacy:['Privacy Policy','<p>CalcPro does not collect, store or sell personal data. Your history and preferences stay in your browser’s local storage and can be erased with “Clear”. The currency converter requests public exchange rates from open.er-api.com (or api.frankfurter.dev); no personal data is sent with those requests.</p>'],
+ contact:['Contact','<p>Questions or feedback? Email <a href="mailto:hello@calcpro.app">hello@calcpro.app</a>.</p>']};
+document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{const d=DLG[a.dataset.d];$('#dlg').innerHTML=`<h2>${d[0]}</h2>${d[1]}<div class="acts"><button class="pb" onclick="this.closest('dialog').close()">Close</button></div>`;$('#dlg').showModal()});
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')e.target.close()};
+$('#yr').textContent=new Date().getFullYear();
+drawHist();go();loadRates();
+</script>
+</body>
+</html>
