@@ -211,7 +211,7 @@ setTheme(LS.get('theme',matchMedia('(prefers-color-scheme: light)').matches?'lig
 $('#tg').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 const DLG={about:['About CalcPro','<p>CalcPro is a fast, free toolkit combining a scientific calculator with finance, health, date and conversion tools. It is built with plain HTML, CSS and JavaScript, and uses a custom expression parser instead of eval().</p>'],
  privacy:['Privacy Policy','<p>CalcPro does not collect, store or sell personal data. Your history and preferences stay in your browser’s local storage and can be erased with “Clear”. The currency converter requests public exchange rates from open.er-api.com (or api.frankfurter.dev); no personal data is sent with those requests.</p>'],
- contact:['Contact','<p>Questions or feedback? Email <a href="mailto:hello@calcpro.app">hello@calcpro.app</a>.</p>']};
+ contact:['Contact','<p>Questions or feedback? Email <a href="mailto:pralaymahala1@gmail.com">pralaymahala1@gmail.com</a>.</p>']};
 document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{const d=DLG[a.dataset.d];$('#dlg').innerHTML=`<h2>${d[0]}</h2>${d[1]}<div class="acts"><button class="pb" onclick="this.closest('dialog').close()">Close</button></div>`;$('#dlg').showModal()});
 $('#dlg').onclick=e=>{if(e.target.id==='dlg')e.target.close()};
 $('#yr').textContent=new Date().getFullYear();
