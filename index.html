@@ -10,7 +10,7 @@
 :root{--bg1:#0a0e1f;--bg2:#1b1147;--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--tx:#eef0ff;--mu:#9aa3c7;--ac:#7c5cff;--ac2:#22d3ee;--k:rgba(255,255,255,.08);--kh:rgba(255,255,255,.16);--dp:rgba(0,0,0,.28);--er:#ff6b81}
 [data-theme=light]{--bg1:#eef1fb;--bg2:#dce4ff;--g:rgba(255,255,255,.72);--gb:rgba(30,40,100,.12);--tx:#171a33;--mu:#59628f;--k:rgba(255,255,255,.95);--kh:#fff;--dp:rgba(255,255,255,.85);--ac2:#0891b2}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;transition:background .3s}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;transition:background .3s}
 button,input,select{font:inherit;color:inherit}
 header{max-width:1280px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
 .brand{display:flex;align-items:center;gap:10px}.brand b{font-size:1.35rem;letter-spacing:-.02em}.brand small{color:var(--mu);display:block;line-height:1;font-size:.72rem}
@@ -42,15 +42,17 @@ input:focus,select:focus{border-color:var(--ac)}select option{background:#1b1147
 .row.main{background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(34,211,238,.18))}.row.main b{font-size:1.25rem}
 .err{color:var(--er)}.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 #hist{padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
-#hist h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+#hist,#hist *{min-width:0}#main{min-width:0}.hr{display:flex;gap:6px}#hx{display:none}#hist h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
 #hl{overflow:auto;margin-top:10px;display:grid;gap:8px;align-content:start}
-.hi{padding:9px 11px;border-radius:12px;background:var(--k);border:1px solid var(--gb);cursor:pointer;font-size:.85rem}.hi:hover{background:var(--kh)}.hi small{display:block;color:var(--mu);font-size:.72rem}.hi b{display:block;overflow-wrap:anywhere}.hi span{overflow-wrap:anywhere;color:var(--mu)}
+.hi{padding:9px 11px;border-radius:12px;background:var(--k);border:1px solid var(--gb);cursor:pointer;font-size:.85rem}.hi:hover{background:var(--kh)}.hi small{display:block;color:var(--mu);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hi b{display:block;overflow-wrap:anywhere}.hi span{overflow-wrap:anywhere;color:var(--mu)}
 footer{max-width:1280px;margin:0 auto;padding:18px;border-top:1px solid var(--gb);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mu);font-size:.85rem}
 footer a{color:var(--mu);margin-left:16px;cursor:pointer;text-decoration:none}footer a:hover{color:var(--tx)}
 dialog{border:1px solid var(--gb);border-radius:20px;background:var(--bg2);color:var(--tx);max-width:460px;padding:24px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog a{color:var(--ac2)}
 #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ac);color:#fff;padding:9px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:1000px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:10;border-radius:16px}
-#hist{position:fixed;left:0;right:0;bottom:0;max-height:70vh;z-index:30;border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .25s;background:var(--bg2)}#hist.open{transform:none}}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr);width:100%}nav{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:10;border-radius:16px}
+#hist{position:fixed;left:0;right:0;bottom:0;width:100%;max-width:100%;max-height:70vh;max-height:70dvh;z-index:30;border-radius:22px 22px 0 0;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s;background:var(--bg2);overflow:hidden}#hist.open{transform:none;visibility:visible}#hx{display:inline-block}}
+@media(max-width:768px){#hist{padding:12px}#hist h3{font-size:.95rem}#hist .pb{padding:5px 10px;font-size:.8rem;border-radius:10px}#hl{gap:6px;overflow-x:hidden;-webkit-overflow-scrolling:touch}.hi{padding:8px 10px;font-size:.8rem}.hi small{font-size:.68rem}}
+@media(max-width:480px){#hist{padding:10px;max-height:65vh;max-height:65dvh}#hist h3{font-size:.9rem}#hist .pb{padding:4px 8px;font-size:.75rem}.hi{padding:7px 9px;font-size:.78rem;border-radius:10px}.hi small{font-size:.64rem}}
 @media(max-width:520px){.card{padding:14px}.b{padding:13px 0}.pad.sci{gap:5px}.f{font-size:.75rem;padding:10px 0}#rs{font-size:2rem}.brand small{display:none}}
 </style>
 </head>
@@ -63,7 +65,7 @@ dialog{border:1px solid var(--gb);border-radius:20px;background:var(--bg2);color
 <div class="app">
  <nav id="nav" aria-label="Calculators"></nav>
  <main id="main"></main>
- <aside id="hist"><h3>History <button class="pb" id="clr" style="padding:4px 10px;font-size:.8rem">Clear</button></h3><div id="hl"></div></aside>
+ <aside id="hist"><h3><span>History</span><span class="hr"><button class="pb" id="clr">Clear</button><button class="pb" id="hx" aria-label="Close history">✕</button></span></h3><div id="hl"></div></aside>
 </div>
 <footer><span>© <span id="yr"></span> CalcPro. Calculations run entirely in your browser.</span><span><a data-d="about">About</a><a data-d="privacy">Privacy Policy</a><a data-d="contact">Contact</a></span></footer>
 <dialog id="dlg"></dialog><div id="toast"></div>
@@ -106,6 +108,7 @@ function add(e,r){hs.unshift({e,r,t:Date.now()});hs=hs.slice(0,100);LS.set('hist
 function drawHist(){$('#hl').innerHTML=hs.length?hs.map((h,i)=>`<div class="hi" data-i="${i}" title="Click to copy result"><span>${esc(h.e)}</span><b>= ${esc(h.r)}</b><small>${new Date(h.t).toLocaleString()}</small></div>`).join(''):'<p class="mu" style="margin:6px">No calculations yet.</p>'}
 $('#hl').onclick=e=>{const i=e.target.closest('.hi');if(i)copy(hs[+i.dataset.i].r.replace(/[^\d.eE+\-]/g,'')||hs[+i.dataset.i].r)};
 $('#clr').onclick=()=>{hs=[];LS.set('hist',hs);drawHist()};
+$('#hx').onclick=()=>$('#hist').classList.remove('open');
 $('#hbtn').onclick=()=>$('#hist').classList.toggle('open');
 /* ---------- Calculator (basic + scientific) ---------- */
 let ex='',fresh=false,deg=LS.get('deg',true),cur='';
